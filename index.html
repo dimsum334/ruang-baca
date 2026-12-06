@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Ruang Baca — Template Web Novel</title>
+<title>Ruang Baca — Web Novel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,7 +22,6 @@
   --accent-soft:#e0f0ec;
   --danger:#b42318;
   --danger-soft:#fef3f2;
-  --warning:#8a5a00;
   --radius:14px;
   --shadow:0 8px 30px rgba(16,32,28,.07);
 }
@@ -46,12 +45,12 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
 a{color:var(--accent)}
-button,input,textarea,select{font:inherit}
+button,input,textarea{font:inherit}
 button{min-height:44px}
 .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
 .topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
 .brand h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(28px,5vw,42px);line-height:1;margin:0;letter-spacing:-.02em}
-.brand p{margin:8px 0 0;color:var(--muted);max-width:560px;font-size:15px}
+.brand p{margin:8px 0 0;color:var(--muted);max-width:600px;font-size:15px}
 .badge{flex-shrink:0;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
 .layout{display:grid;grid-template-columns:340px 1fr;gap:18px;margin-top:18px;align-items:start}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -63,24 +62,26 @@ button{min-height:44px}
 .empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
 .chapter-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
 .chapter-item{display:flex;gap:8px;align-items:stretch}
-.chapter-btn{flex:1;text-align:left;background:var(--surface-2);border:1px solid transparent;border-radius:10px;padding:12px 12px;cursor:pointer;color:var(--ink)}
+.chapter-btn{flex:1;text-align:left;background:var(--surface-2);border:1px solid transparent;border-radius:10px;padding:12px;cursor:pointer;color:var(--ink)}
 .chapter-btn:hover{border-color:var(--line)}
 .chapter-btn.active{background:var(--accent-soft);border-color:var(--accent)}
 .chapter-btn .num{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .chapter-btn .ttl{display:block;font-weight:700;font-size:14.5px;margin-top:2px;line-height:1.3}
 .chapter-btn .meta{font-size:12.5px;color:var(--muted);margin-top:3px;display:block}
 .icon-btn{width:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:16px}
+.source-line{font-size:12.5px;color:var(--muted);margin-top:12px}
 .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:var(--surface-2);border-radius:12px;padding:12px}
 .stat b{font-size:24px;display:block;line-height:1}
 .stat span{font-size:12.5px;color:var(--muted)}
 .note{font-size:12.5px;color:var(--muted);background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:12px}
+.warn-note{font-size:13px;color:var(--ink);background:var(--danger-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px}
 label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
 .field{margin-bottom:14px}
-input[type="text"],textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:12px 12px;outline:none}
+input[type="text"],textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:12px;outline:none}
 input[type="text"]:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 textarea{min-height:220px;resize:vertical;line-height:1.6}
-.btn{border:0;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn{border:0;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;min-height:44px}
 .btn-primary{background:var(--accent);color:var(--accent-ink)}
 .btn-secondary{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
 .btn-danger{background:var(--danger-soft);color:var(--danger);border:1px solid var(--line)}
@@ -94,7 +95,7 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
 .progress-wrap{position:sticky;top:0;z-index:5;background:var(--surface);padding:12px 16px 0;border-radius:var(--radius) var(--radius) 0 0}
 .progress-track{height:6px;background:var(--surface-2);border-radius:999px;overflow:hidden}
 .progress-bar{height:100%;background:var(--accent);width:0%;transition:width .15s ease}
-.progress-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:6px 0 0}
+.progress-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:6px 0 0;gap:10px}
 .reader{padding:8px 22px 22px}
 .reader-kicker{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
 .reader h2{font-family:"Newsreader",Georgia,serif;font-size:clamp(26px,4vw,38px);line-height:1.08;margin:8px 0 6px}
@@ -108,7 +109,6 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
 .font-ctrl button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-weight:800}
 .font-size-val{font-weight:700;min-width:52px;text-align:center;font-size:13px}
 .nav-btns{display:flex;gap:8px;flex-wrap:wrap}
-.nav-btns .btn{min-height:44px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
 .toast.show{opacity:1;bottom:24px}
 .confirm-box{display:none;border:1px solid var(--line);background:var(--danger-soft);border-radius:10px;padding:12px;margin-top:10px}
@@ -116,6 +116,9 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
 .confirm-box p{margin:0 0 10px;font-size:14px}
 .small{font-size:13px;color:var(--muted)}
 .hidden{display:none !important}
+pre.format{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin:10px 0 0}
+ol.steps{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:var(--muted)}
+ol.steps li{margin-bottom:6px}
 @media (max-width:860px){
   .layout{grid-template-columns:1fr}
   .topbar{flex-direction:column}
@@ -134,9 +137,9 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
   <header class="topbar">
     <div class="brand">
       <h1>Ruang Baca</h1>
-      <p>Template web baca novel yang masih kosong. Tambahkan bab pertamamu, atur urutannya, lalu baca langsung di halaman ini.</p>
+      <p>Daftar bab di halaman ini dibaca dari file <strong>chapters.json</strong> di repository yang sama, jadi semua pengunjung melihat bab yang sama.</p>
     </div>
-    <div class="badge">0 bab • Template kosong</div>
+    <div class="badge" id="badge">Memuat bab…</div>
   </header>
 
   <div class="layout">
@@ -144,39 +147,53 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
     <div style="display:flex;flex-direction:column;gap:18px">
       <section class="card" aria-labelledby="daftar-bab">
         <div class="card-h">
-          <h2 id="daftar-bab">Daftar Bab</h2>
-          <p>Klik bab untuk mulai membaca.</p>
+          <h2 id="daftar-bab">Daftar Bab Publik</h2>
+          <p>Bab dari chapters.json — terlihat oleh semua pengunjung.</p>
         </div>
         <div class="card-b">
-          <div id="emptyState" class="empty">
-            <strong>Belum ada bab</strong>
-            Daftar ini masih kosong. Tambahkan bab lewat formulir “Tambah Bab” di samping.
+          <div id="publicEmpty" class="empty">
+            <strong>Belum ada bab publik</strong>
+            File chapters.json masih kosong. Isi file itu di repository GitHub, lalu semua pengunjung akan melihat babnya di sini.
           </div>
-          <ul id="chapterList" class="chapter-list"></ul>
+          <ul id="publicList" class="chapter-list"></ul>
+          <p class="source-line" id="publicStatus">Sumber: chapters.json</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="daftar-preview">
+        <div class="card-h">
+          <h2 id="daftar-preview">Preview Lokal</h2>
+          <p>Bab yang kamu tambah lewat formulir — hanya terlihat di perangkat ini.</p>
+        </div>
+        <div class="card-b">
+          <div id="localEmpty" class="empty">
+            <strong>Belum ada preview</strong>
+            Tambahkan bab lewat formulir “Tambah Bab” untuk mencoba tampilannya di sini.
+          </div>
+          <ul id="localList" class="chapter-list"></ul>
         </div>
       </section>
 
       <section class="card" aria-labelledby="statistik">
         <div class="card-h">
           <h2 id="statistik">Statistik</h2>
-          <p>Statistik sederhana di perangkat ini — dihitung selama halaman ini digunakan.</p>
+          <p>Angka sederhana selama halaman ini dipakai di perangkat ini.</p>
         </div>
         <div class="card-b">
           <div class="stats-grid">
-            <div class="stat"><b id="statVisits">1</b><span>Kunjungan sesi ini</span></div>
-            <div class="stat"><b id="statChapters">0</b><span>Total bab</span></div>
-            <div class="stat"><b id="statReads">0</b><span>Total kali dibaca</span></div>
-            <div class="stat"><b id="statWords">0</b><span>Total kata</span></div>
+            <div class="stat"><b id="statPublic">0</b><span>Bab publik</span></div>
+            <div class="stat"><b id="statWords">0</b><span>Total kata bab publik</span></div>
+            <div class="stat"><b id="statReads">0</b><span>Kali dibaca sesi ini</span></div>
+            <div class="stat"><b id="statLocal">0</b><span>Bab preview lokal</span></div>
           </div>
           <p class="small" style="margin:12px 0 0">Kunjungan terakhir: <span id="lastVisit">—</span></p>
-          <div class="note">Angka di atas hanya untuk perangkat &amp; sesi ini, bukan jumlah pengunjung seluruh internet. Unduh cadangan agar bab tidak hilang saat halaman ditutup.</div>
         </div>
       </section>
 
       <section class="card" aria-labelledby="cadangan">
         <div class="card-h">
-          <h2 id="cadangan">Cadangan Data</h2>
-          <p>Simpan semua bab sebagai file, lalu pulihkan kapan saja.</p>
+          <h2 id="cadangan">Cadangan Preview Lokal</h2>
+          <p>Simpan bab preview lokal sebagai file, lalu pulihkan kapan saja.</p>
         </div>
         <div class="card-b">
           <div class="row">
@@ -184,8 +201,36 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
           </div>
           <div style="height:10px"></div>
           <label class="file-label" for="restoreFile">Pulihkan dari Cadangan (.json)</label>
-          <input type="file" id="restoreFile" accept=".json,application/json" aria-label="Pulihkan dari cadangan JSON">
-          <p class="small" style="margin:10px 0 0">Memulihkan cadangan akan mengganti daftar bab yang ada sekarang.</p>
+          <input type="file" id="restoreFile" accept=".json,application/json" aria-label="Pulihkan preview lokal dari cadangan JSON">
+          <p class="small" style="margin:10px 0 0">Cadangan ini hanya berisi bab preview lokal, bukan bab publik.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="cara-publik">
+        <div class="card-h">
+          <h2 id="cara-publik">Cara Bab Tampil ke Semua Orang</h2>
+          <p>Cukup tiga langkah, semua dari HP.</p>
+        </div>
+        <div class="card-b">
+          <ol class="steps">
+            <li>Tulis bab di formulir preview lokal, atau siapkan isinya di catatan.</li>
+            <li>Tekan tombol unduh chapters.json di bawah — isinya bab preview lokalmu dalam format publik.</li>
+            <li>Upload file chapters.json itu ke repository GitHub <strong>dimsum334/ruang-baca</strong>, gantikan file lama. Web langsung menampilkannya ke semua pengunjung.</li>
+          </ol>
+          <div style="height:10px"></div>
+          <div class="row">
+            <button class="btn btn-primary" id="btnDownloadPublic" type="button">⬇ Unduh chapters.json</button>
+          </div>
+          <p class="small" style="margin:10px 0 0">Format isi chapters.json:</p>
+          <pre class="format">{
+  "chapters": [
+    {
+      "title": "Bab 1",
+      "body": "Paragraf pertama.\n\nParagraf kedua."
+    }
+  ]
+}</pre>
+          <p class="small" style="margin:8px 0 0">Pisahkan paragraf dengan satu baris kosong.</p>
         </div>
       </section>
     </div>
@@ -201,7 +246,7 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
 
         <div id="readerEmpty" class="reader-placeholder">
           <strong>Mulai membaca</strong>
-          Pilih bab dari daftar, atau tambahkan bab baru terlebih dahulu.
+          Pilih bab dari daftar publik, atau tambahkan preview lokal terlebih dahulu.
         </div>
 
         <article id="readerView" class="reader hidden">
@@ -227,10 +272,11 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
       <!-- FORM -->
       <section class="card" aria-labelledby="tambah-bab">
         <div class="card-h">
-          <h2 id="formTitle">Tambah Bab</h2>
-          <p id="formDesc">Isi judul dan isi bab, lalu simpan. Bab akan langsung muncul di daftar.</p>
+          <h2 id="formTitle">Tambah Bab — Preview Lokal</h2>
+          <p id="formDesc">Bab dari formulir ini hanya preview di perangkat ini, tidak tampil ke pengunjung lain.</p>
         </div>
         <div class="card-b">
+          <div class="warn-note"><strong>Preview saja, bukan publik.</strong> Supaya bab terlihat semua orang, unduh chapters.json dari kartu “Cara Bab Tampil ke Semua Orang” lalu upload ke GitHub.</div>
           <form id="chapterForm">
             <div class="field">
               <label for="inputTitle">Judul Bab</label>
@@ -242,7 +288,7 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
               <p class="small" style="margin:6px 0 0"><span id="wordCount">0</span> kata</p>
             </div>
             <div class="row">
-              <button class="btn btn-primary" type="submit" id="btnSave">+ Simpan Bab</button>
+              <button class="btn btn-primary" type="submit" id="btnSave">+ Simpan Preview</button>
               <button class="btn btn-ghost hidden" type="button" id="btnCancelEdit">Batal Edit</button>
             </div>
           </form>
@@ -250,13 +296,13 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
           <div class="divider"></div>
 
           <div class="field" style="margin-bottom:0">
-            <label for="importTxt">Impor dari File Teks (.txt)</label>
-            <input type="file" id="importTxt" accept=".txt,text/plain" aria-label="Pilih file teks untuk dijadikan bab">
+            <label for="importTxt">Impor dari File Teks (.txt) — jadi preview lokal</label>
+            <input type="file" id="importTxt" accept=".txt,text/plain" aria-label="Pilih file teks untuk dijadikan bab preview">
             <p class="small" style="margin:8px 0 0">Nama file dipakai sebagai judul awal. Baris pertama yang pendek juga bisa jadi judul — kamu tetap bisa edit setelahnya.</p>
           </div>
 
           <div id="deleteBox" class="confirm-box" role="alert">
-            <p><strong>Hapus bab ini?</strong><br><span id="deleteText">Bab akan dihapus dari daftar.</span></p>
+            <p><strong>Hapus bab preview ini?</strong><br><span id="deleteText">Bab akan dihapus dari preview lokal.</span></p>
             <div class="row">
               <button class="btn btn-danger" type="button" id="btnConfirmDelete">Ya, Hapus Bab</button>
               <button class="btn btn-secondary" type="button" id="btnCancelDelete">Batal</button>
@@ -267,26 +313,30 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
     </div>
   </div>
 
-  <p class="small" style="text-align:center;margin-top:28px">Template kosong — belum ada judul novel, penulis, atau isi cerita yang dimasukkan.</p>
+  <p class="small" style="text-align:center;margin-top:28px">Bab publik dibaca dari chapters.json di repository yang sama dengan halaman ini.</p>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
-  var chapters = []; // {id, title, body, reads}
+  var publicChapters = [];
+  var localChapters = [];
+  var currentSource = null;
   var currentId = null;
   var editingId = null;
   var pendingDeleteId = null;
   var fontSize = 18;
-  var visits = 1;
   var totalReads = 0;
   var lastVisit = new Date();
 
   var els = {
-    list: document.getElementById('chapterList'),
-    empty: document.getElementById('emptyState'),
-    badge: document.querySelector('.badge'),
+    badge: document.getElementById('badge'),
+    publicList: document.getElementById('publicList'),
+    publicEmpty: document.getElementById('publicEmpty'),
+    publicStatus: document.getElementById('publicStatus'),
+    localList: document.getElementById('localList'),
+    localEmpty: document.getElementById('localEmpty'),
     readerEmpty: document.getElementById('readerEmpty'),
     readerView: document.getElementById('readerView'),
     readerKicker: document.getElementById('readerKicker'),
@@ -307,15 +357,16 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
     importTxt: document.getElementById('importTxt'),
     restoreFile: document.getElementById('restoreFile'),
     btnDownload: document.getElementById('btnDownload'),
+    btnDownloadPublic: document.getElementById('btnDownloadPublic'),
     btnPrev: document.getElementById('btnPrev'),
     btnNext: document.getElementById('btnNext'),
     fontMinus: document.getElementById('fontMinus'),
     fontPlus: document.getElementById('fontPlus'),
     fontSizeVal: document.getElementById('fontSizeVal'),
-    statVisits: document.getElementById('statVisits'),
-    statChapters: document.getElementById('statChapters'),
-    statReads: document.getElementById('statReads'),
+    statPublic: document.getElementById('statPublic'),
     statWords: document.getElementById('statWords'),
+    statReads: document.getElementById('statReads'),
+    statLocal: document.getElementById('statLocal'),
     lastVisit: document.getElementById('lastVisit'),
     toast: document.getElementById('toast'),
     deleteBox: document.getElementById('deleteBox'),
@@ -333,40 +384,79 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
     clearTimeout(showToast._t);
     showToast._t = setTimeout(function(){ els.toast.classList.remove('show'); }, 2600);
   }
-  function currentIndex(){ for(var i=0;i<chapters.length;i++) if(chapters[i].id===currentId) return i; return -1; }
-
-  function renderStats(){
-    var words = chapters.reduce(function(a,c){ return a+countWords(c.body); },0);
-    els.statVisits.textContent = visits;
-    els.statChapters.textContent = chapters.length;
-    els.statReads.textContent = totalReads;
-    els.statWords.textContent = words.toLocaleString('id-ID');
-    els.lastVisit.textContent = lastVisit.toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
-    els.badge.textContent = chapters.length + ' bab • Template kosong';
+  function activeList(){ return currentSource==='local' ? localChapters : publicChapters; }
+  function currentIndex(){
+    var list = activeList();
+    for(var i=0;i<list.length;i++) if(list[i].id===currentId) return i;
+    return -1;
   }
 
-  function renderList(){
-    els.list.innerHTML = '';
-    els.empty.style.display = chapters.length ? 'none' : 'block';
-    chapters.forEach(function(ch, idx){
-      var li = document.createElement('li');
-      li.className = 'chapter-item';
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'chapter-btn' + (ch.id===currentId ? ' active' : '');
-      btn.innerHTML = '<span class="num">Bab '+(idx+1)+'</span><span class="ttl">'+esc(ch.title)+'</span><span class="meta">'+countWords(ch.body).toLocaleString('id-ID')+' kata • '+ch.reads+'× dibaca</span>';
-      btn.addEventListener('click', function(){ openChapter(ch.id); });
+  function parsePublic(data){
+    var arr = Array.isArray(data) ? data : (data && data.chapters);
+    if(!Array.isArray(arr)) return [];
+    return arr.filter(function(c){ return c && typeof c.title==='string' && typeof c.body==='string' && c.title.trim() && c.body.trim(); })
+      .map(function(c, i){ return {id:'pub-'+i, title:c.title, body:c.body, reads:0}; });
+  }
+  function applyPublic(data){
+    publicChapters = parsePublic(data);
+    els.publicStatus.textContent = 'Sumber: chapters.json • ' + publicChapters.length + ' bab';
+    renderAll();
+  }
+  function loadPublic(){
+    els.publicStatus.textContent = 'Memuat chapters.json…';
+    fetch('./chapters.json', {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(data){ applyPublic(data); })
+      .catch(function(){
+        fetch('data:application/json;base64,eyJjaGFwdGVycyI6W119', {cache:'no-store'})
+          .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+          .then(function(data){ applyPublic(data); })
+          .catch(function(){
+            publicChapters = [];
+            els.publicStatus.textContent = 'Sumber: chapters.json belum ditemukan — daftar publik kosong.';
+            renderAll();
+          });
+      });
+  }
+
+  function renderStats(){
+    var words = publicChapters.reduce(function(a,c){ return a+countWords(c.body); },0);
+    els.statPublic.textContent = publicChapters.length;
+    els.statWords.textContent = words.toLocaleString('id-ID');
+    els.statReads.textContent = totalReads;
+    els.statLocal.textContent = localChapters.length;
+    els.lastVisit.textContent = lastVisit.toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
+    els.badge.textContent = publicChapters.length + ' bab publik • ' + localChapters.length + ' preview lokal';
+  }
+
+  function buildItem(ch, source, idx){
+    var li = document.createElement('li');
+    li.className = 'chapter-item';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chapter-btn' + ((ch.id===currentId && currentSource===source) ? ' active' : '');
+    btn.innerHTML = '<span class="num">Bab '+(idx+1)+'</span><span class="ttl">'+esc(ch.title)+'</span><span class="meta">'+countWords(ch.body).toLocaleString('id-ID')+' kata • '+ch.reads+'× dibaca</span>';
+    btn.addEventListener('click', function(){ openChapter(source, ch.id); });
+    li.appendChild(btn);
+    if(source==='local'){
       var editBtn = document.createElement('button');
       editBtn.type='button'; editBtn.className='icon-btn'; editBtn.title='Edit bab'; editBtn.setAttribute('aria-label','Edit '+ch.title); editBtn.textContent='✎';
       editBtn.addEventListener('click', function(){ startEdit(ch.id); });
       var delBtn = document.createElement('button');
       delBtn.type='button'; delBtn.className='icon-btn'; delBtn.title='Hapus bab'; delBtn.setAttribute('aria-label','Hapus '+ch.title); delBtn.textContent='🗑';
       delBtn.addEventListener('click', function(){ askDelete(ch.id); });
-      li.appendChild(btn); li.appendChild(editBtn); li.appendChild(delBtn);
-      els.list.appendChild(li);
-    });
-    renderStats();
-    updateNav();
+      li.appendChild(editBtn); li.appendChild(delBtn);
+    }
+    return li;
+  }
+
+  function renderLists(){
+    els.publicList.innerHTML = '';
+    els.publicEmpty.style.display = publicChapters.length ? 'none' : 'block';
+    publicChapters.forEach(function(ch, idx){ els.publicList.appendChild(buildItem(ch,'public',idx)); });
+    els.localList.innerHTML = '';
+    els.localEmpty.style.display = localChapters.length ? 'none' : 'block';
+    localChapters.forEach(function(ch, idx){ els.localList.appendChild(buildItem(ch,'local',idx)); });
   }
 
   function renderReader(){
@@ -379,10 +469,11 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
       els.progressLabel.textContent = 'Progres baca: 0%';
       return;
     }
-    var ch = chapters[idx];
+    var list = activeList();
+    var ch = list[idx];
     els.readerEmpty.classList.add('hidden');
     els.readerView.classList.remove('hidden');
-    els.readerKicker.textContent = 'Bab ' + (idx+1) + ' dari ' + chapters.length;
+    els.readerKicker.textContent = (currentSource==='public' ? 'Bab Publik ' : 'Preview Lokal ') + (idx+1) + ' dari ' + list.length;
     els.readerTitle.textContent = ch.title;
     els.readerMeta.textContent = countWords(ch.body).toLocaleString('id-ID') + ' kata • ' + ch.reads + ' kali dibaca di perangkat ini';
     els.progressChapter.textContent = ch.title;
@@ -398,36 +489,40 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
     updateProgress();
   }
 
+  function renderAll(){ renderLists(); renderStats(); renderReader(); updateNav(); }
+
   function updateNav(){
     var idx = currentIndex();
+    var len = activeList().length;
     els.btnPrev.disabled = idx <= 0;
-    els.btnNext.disabled = idx === -1 || idx >= chapters.length-1;
+    els.btnNext.disabled = idx === -1 || idx >= len-1;
     els.btnPrev.style.opacity = els.btnPrev.disabled ? .45 : 1;
     els.btnNext.style.opacity = els.btnNext.disabled ? .45 : 1;
   }
 
-  function openChapter(id){
+  function openChapter(source, id){
+    var list = source==='local' ? localChapters : publicChapters;
     var idx = -1;
-    for(var i=0;i<chapters.length;i++) if(chapters[i].id===id) idx=i;
+    for(var i=0;i<list.length;i++) if(list[i].id===id) idx=i;
     if(idx===-1) return;
+    currentSource = source;
     currentId = id;
-    chapters[idx].reads = (chapters[idx].reads||0) + 1;
+    list[idx].reads = (list[idx].reads||0) + 1;
     totalReads++;
-    renderList();
-    renderReader();
+    renderAll();
     window.scrollTo({top:0, behavior:'smooth'});
   }
 
   function startEdit(id){
     var ch = null;
-    chapters.forEach(function(c){ if(c.id===id) ch=c; });
+    localChapters.forEach(function(c){ if(c.id===id) ch=c; });
     if(!ch) return;
     editingId = id;
     els.inputTitle.value = ch.title;
     els.inputBody.value = ch.body;
     updateWordCount();
-    els.formTitle.textContent = 'Edit Bab';
-    els.formDesc.textContent = 'Ubah judul atau isi bab, lalu simpan perubahan.';
+    els.formTitle.textContent = 'Edit Bab — Preview Lokal';
+    els.formDesc.textContent = 'Ubah judul atau isi bab preview, lalu simpan perubahan.';
     els.btnSave.textContent = 'Simpan Perubahan';
     els.btnCancelEdit.classList.remove('hidden');
     els.inputTitle.focus();
@@ -436,15 +531,15 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
   function cancelEdit(){
     editingId = null;
     els.form.reset(); updateWordCount();
-    els.formTitle.textContent = 'Tambah Bab';
-    els.formDesc.textContent = 'Isi judul dan isi bab, lalu simpan. Bab akan langsung muncul di daftar.';
-    els.btnSave.textContent = '+ Simpan Bab';
+    els.formTitle.textContent = 'Tambah Bab — Preview Lokal';
+    els.formDesc.textContent = 'Bab dari formulir ini hanya preview di perangkat ini, tidak tampil ke pengunjung lain.';
+    els.btnSave.textContent = '+ Simpan Preview';
     els.btnCancelEdit.classList.add('hidden');
   }
   function askDelete(id){
     pendingDeleteId = id;
-    var ch=null; chapters.forEach(function(c){ if(c.id===id) ch=c; });
-    els.deleteText.textContent = ch ? ('“'+ch.title+'” akan dihapus dari daftar.') : 'Bab akan dihapus.';
+    var ch=null; localChapters.forEach(function(c){ if(c.id===id) ch=c; });
+    els.deleteText.textContent = ch ? ('“'+ch.title+'” akan dihapus dari preview lokal.') : 'Bab akan dihapus.';
     els.deleteBox.classList.add('show');
     els.deleteBox.scrollIntoView({behavior:'smooth', block:'center'});
   }
@@ -458,32 +553,36 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
     var body = els.inputBody.value.trim();
     if(!title || !body){ showToast('Judul dan isi bab wajib diisi.'); return; }
     if(editingId){
-      chapters.forEach(function(c){ if(c.id===editingId){ c.title=title; c.body=body; } });
-      showToast('Bab berhasil diperbarui.');
+      localChapters.forEach(function(c){ if(c.id===editingId){ c.title=title; c.body=body; } });
+      showToast('Preview berhasil diperbarui.');
       var wasEditing = editingId;
       cancelEdit();
-      renderList(); renderReader();
+      renderAll();
       if(currentId===wasEditing) renderReader();
     } else {
       var ch = {id: uid(), title: title, body: body, reads: 0};
-      chapters.push(ch);
+      localChapters.push(ch);
       cancelEdit();
-      renderList();
-      openChapter(ch.id);
-      showToast('Bab baru berhasil ditambahkan.');
+      renderAll();
+      openChapter('local', ch.id);
+      showToast('Preview ditambahkan — hanya terlihat di perangkat ini.');
     }
   });
   els.btnCancelEdit.addEventListener('click', cancelEdit);
 
   els.btnConfirmDelete.addEventListener('click', function(){
     if(!pendingDeleteId) return;
-    chapters = chapters.filter(function(c){ return c.id!==pendingDeleteId; });
-    if(currentId===pendingDeleteId) currentId = chapters.length ? chapters[0].id : null;
+    localChapters = localChapters.filter(function(c){ return c.id!==pendingDeleteId; });
+    if(currentId===pendingDeleteId && currentSource==='local'){
+      if(localChapters.length){ currentId = localChapters[0].id; }
+      else if(publicChapters.length){ currentSource='public'; currentId = publicChapters[0].id; }
+      else { currentId = null; currentSource = null; }
+    }
     if(editingId===pendingDeleteId) cancelEdit();
     pendingDeleteId = null;
     els.deleteBox.classList.remove('show');
-    renderList(); renderReader();
-    showToast('Bab berhasil dihapus.');
+    renderAll();
+    showToast('Bab preview berhasil dihapus.');
   });
   els.btnCancelDelete.addEventListener('click', function(){
     pendingDeleteId=null; els.deleteBox.classList.remove('show');
@@ -500,29 +599,38 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
       var title = file.name.replace(/\.txt$/i,'').replace(/[-_]+/g,' ').trim();
       var body = text;
       if(lines[0] && lines[0].trim().length>0 && lines[0].trim().length<=90){
-        // If first line looks like a title and second line is blank, use it
         if(!lines[1] || !lines[1].trim()){
           title = lines[0].trim();
           body = lines.slice(1).join('\n').trim() || text;
         }
       }
       var ch = {id: uid(), title: title || 'Bab Tanpa Judul', body: body, reads:0};
-      chapters.push(ch);
-      renderList(); openChapter(ch.id);
-      showToast('File berhasil diimpor sebagai bab.');
+      localChapters.push(ch);
+      renderAll(); openChapter('local', ch.id);
+      showToast('File diimpor sebagai preview lokal.');
       els.importTxt.value='';
     };
     reader.readAsText(file);
   });
 
-  els.btnDownload.addEventListener('click', function(){
-    var data = { app:'ruang-baca-template', version:1, exportedAt:new Date().toISOString(), chapters: chapters.map(function(c){ return {id:c.id,title:c.title,body:c.body,reads:c.reads||0}; }) };
-    var blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  function downloadJson(filename, obj){
+    var blob = new Blob([JSON.stringify(obj,null,2)], {type:'application/json'});
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
-    a.href=url; a.download='cadangan-bab.json'; document.body.appendChild(a); a.click(); a.remove();
+    a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
-    showToast(chapters.length ? 'Cadangan berhasil diunduh.' : 'Cadangan kosong berhasil diunduh.');
+  }
+
+  els.btnDownload.addEventListener('click', function(){
+    var data = { app:'ruang-baca-preview', version:1, exportedAt:new Date().toISOString(), chapters: localChapters.map(function(c){ return {id:c.id,title:c.title,body:c.body,reads:c.reads||0}; }) };
+    downloadJson('cadangan-preview-lokal.json', data);
+    showToast(localChapters.length ? 'Cadangan preview berhasil diunduh.' : 'Cadangan kosong berhasil diunduh.');
+  });
+
+  els.btnDownloadPublic.addEventListener('click', function(){
+    var data = { chapters: localChapters.map(function(c){ return {title:c.title, body:c.body}; }) };
+    downloadJson('chapters.json', data);
+    showToast(localChapters.length ? 'chapters.json terunduh — upload file ini ke GitHub.' : 'chapters.json kosong terunduh — isi bab preview dulu agar ada isinya.');
   });
 
   els.restoreFile.addEventListener('change', function(){
@@ -534,14 +642,17 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
         var parsed = JSON.parse(String(reader.result||''));
         var arr = Array.isArray(parsed) ? parsed : parsed.chapters;
         if(!Array.isArray(arr)) throw new Error('format');
-        chapters = arr.filter(function(c){ return c && c.title && c.body; }).map(function(c){
+        localChapters = arr.filter(function(c){ return c && c.title && c.body; }).map(function(c){
           return {id: c.id || uid(), title: String(c.title), body: String(c.body), reads: Number(c.reads||0)};
         });
-        totalReads = chapters.reduce(function(a,c){ return a+(c.reads||0); },0);
-        currentId = chapters.length ? chapters[0].id : null;
+        if(currentSource==='local'){
+          if(localChapters.length){ currentId = localChapters[0].id; }
+          else if(publicChapters.length){ currentSource='public'; currentId = publicChapters[0].id; }
+          else { currentId = null; currentSource = null; }
+        }
         cancelEdit();
-        renderList(); renderReader();
-        showToast('Cadangan berhasil dipulihkan: '+chapters.length+' bab.');
+        renderAll();
+        showToast('Cadangan dipulihkan: '+localChapters.length+' bab preview.');
       }catch(err){
         showToast('File cadangan tidak valid.');
       }
@@ -551,10 +662,12 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
   });
 
   els.btnPrev.addEventListener('click', function(){
-    var idx=currentIndex(); if(idx>0) openChapter(chapters[idx-1].id);
+    var idx=currentIndex(); var list=activeList();
+    if(idx>0) openChapter(currentSource, list[idx-1].id);
   });
   els.btnNext.addEventListener('click', function(){
-    var idx=currentIndex(); if(idx>-1 && idx<chapters.length-1) openChapter(chapters[idx+1].id);
+    var idx=currentIndex(); var list=activeList();
+    if(idx>-1 && idx<list.length-1) openChapter(currentSource, list[idx+1].id);
   });
 
   function setFont(size){
@@ -577,11 +690,9 @@ input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--
   window.addEventListener('scroll', updateProgress, {passive:true});
   window.addEventListener('resize', updateProgress);
 
-  // Init
-  renderList();
-  renderReader();
+  renderAll();
   setFont(18);
-  renderStats();
+  loadPublic();
 })();
 </script>
 </body>
