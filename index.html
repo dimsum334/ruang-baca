@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Ruang Baca — Template Web Novel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f5;
+  --surface:#ffffff;
+  --surface-2:#eef2f1;
+  --ink:#16201d;
+  --muted:#5b6b66;
+  --line:#dde5e2;
+  --accent:#0e6b5e;
+  --accent-ink:#ffffff;
+  --accent-soft:#e0f0ec;
+  --danger:#b42318;
+  --danger-soft:#fef3f2;
+  --warning:#8a5a00;
+  --radius:14px;
+  --shadow:0 8px 30px rgba(16,32,28,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101514;
+    --surface:#171e1c;
+    --surface-2:#1e2725;
+    --ink:#e8efed;
+    --muted:#9aaca6;
+    --line:#2a3633;
+    --accent:#2ebaa3;
+    --accent-ink:#071512;
+    --accent-soft:#12332d;
+    --danger:#ff8a7a;
+    --danger-soft:#3a1f1c;
+    --shadow:0 8px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+a{color:var(--accent)}
+button,input,textarea,select{font:inherit}
+button{min-height:44px}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
+.brand h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(28px,5vw,42px);line-height:1;margin:0;letter-spacing:-.02em}
+.brand p{margin:8px 0 0;color:var(--muted);max-width:560px;font-size:15px}
+.badge{flex-shrink:0;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:18px;margin-top:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-h{padding:16px 16px 0}
+.card-h h2{margin:0;font-size:16px;letter-spacing:-.01em}
+.card-h p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.card-b{padding:16px}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:22px 16px;text-align:center;color:var(--muted);background:var(--surface-2)}
+.empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.chapter-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.chapter-item{display:flex;gap:8px;align-items:stretch}
+.chapter-btn{flex:1;text-align:left;background:var(--surface-2);border:1px solid transparent;border-radius:10px;padding:12px 12px;cursor:pointer;color:var(--ink)}
+.chapter-btn:hover{border-color:var(--line)}
+.chapter-btn.active{background:var(--accent-soft);border-color:var(--accent)}
+.chapter-btn .num{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.chapter-btn .ttl{display:block;font-weight:700;font-size:14.5px;margin-top:2px;line-height:1.3}
+.chapter-btn .meta{font-size:12.5px;color:var(--muted);margin-top:3px;display:block}
+.icon-btn{width:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:16px}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--surface-2);border-radius:12px;padding:12px}
+.stat b{font-size:24px;display:block;line-height:1}
+.stat span{font-size:12.5px;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:12px}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+.field{margin-bottom:14px}
+input[type="text"],textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:12px 12px;outline:none}
+input[type="text"]:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+textarea{min-height:220px;resize:vertical;line-height:1.6}
+.btn{border:0;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-secondary{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.btn-danger{background:var(--danger-soft);color:var(--danger);border:1px solid var(--line)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .btn{flex:1;min-width:140px}
+.divider{height:1px;background:var(--line);margin:18px 0}
+.file-label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="file"]{display:block;width:100%;min-height:48px;border:1.5px dashed var(--line);border-radius:10px;padding:12px;background:var(--surface-2);color:var(--ink);cursor:pointer}
+input[type="file"]::file-selector-button{min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:0 14px;font-weight:700;cursor:pointer;margin-right:10px}
+.progress-wrap{position:sticky;top:0;z-index:5;background:var(--surface);padding:12px 16px 0;border-radius:var(--radius) var(--radius) 0 0}
+.progress-track{height:6px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;background:var(--accent);width:0%;transition:width .15s ease}
+.progress-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:6px 0 0}
+.reader{padding:8px 22px 22px}
+.reader-kicker{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.reader h2{font-family:"Newsreader",Georgia,serif;font-size:clamp(26px,4vw,38px);line-height:1.08;margin:8px 0 6px}
+.reader-meta{color:var(--muted);font-size:13.5px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.reader-body{font-family:"Newsreader",Georgia,serif;line-height:1.85;color:var(--ink)}
+.reader-body p{margin:0 0 1.1em}
+.reader-placeholder{padding:36px 22px;text-align:center;color:var(--muted)}
+.reader-placeholder strong{color:var(--ink);display:block;font-size:18px;margin-bottom:6px;font-family:"Newsreader",Georgia,serif}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface);border-radius:0 0 var(--radius) var(--radius)}
+.font-ctrl{display:flex;align-items:center;gap:8px}
+.font-ctrl button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-weight:800}
+.font-size-val{font-weight:700;min-width:52px;text-align:center;font-size:13px}
+.nav-btns{display:flex;gap:8px;flex-wrap:wrap}
+.nav-btns .btn{min-height:44px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;bottom:24px}
+.confirm-box{display:none;border:1px solid var(--line);background:var(--danger-soft);border-radius:10px;padding:12px;margin-top:10px}
+.confirm-box.show{display:block}
+.confirm-box p{margin:0 0 10px;font-size:14px}
+.small{font-size:13px;color:var(--muted)}
+.hidden{display:none !important}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .topbar{flex-direction:column}
+  .reader{padding:8px 16px 18px}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .nav-btns .btn{flex:1}
+  .font-ctrl{justify-content:center}
+}
+@media (prefers-reduced-motion: reduce){
+  *{scroll-behavior:auto !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Ruang Baca</h1>
+      <p>Template web baca novel yang masih kosong. Tambahkan bab pertamamu, atur urutannya, lalu baca langsung di halaman ini.</p>
+    </div>
+    <div class="badge">0 bab • Template kosong</div>
+  </header>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <section class="card" aria-labelledby="daftar-bab">
+        <div class="card-h">
+          <h2 id="daftar-bab">Daftar Bab</h2>
+          <p>Klik bab untuk mulai membaca.</p>
+        </div>
+        <div class="card-b">
+          <div id="emptyState" class="empty">
+            <strong>Belum ada bab</strong>
+            Daftar ini masih kosong. Tambahkan bab lewat formulir “Tambah Bab” di samping.
+          </div>
+          <ul id="chapterList" class="chapter-list"></ul>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="statistik">
+        <div class="card-h">
+          <h2 id="statistik">Statistik</h2>
+          <p>Statistik sederhana di perangkat ini — dihitung selama halaman ini digunakan.</p>
+        </div>
+        <div class="card-b">
+          <div class="stats-grid">
+            <div class="stat"><b id="statVisits">1</b><span>Kunjungan sesi ini</span></div>
+            <div class="stat"><b id="statChapters">0</b><span>Total bab</span></div>
+            <div class="stat"><b id="statReads">0</b><span>Total kali dibaca</span></div>
+            <div class="stat"><b id="statWords">0</b><span>Total kata</span></div>
+          </div>
+          <p class="small" style="margin:12px 0 0">Kunjungan terakhir: <span id="lastVisit">—</span></p>
+          <div class="note">Angka di atas hanya untuk perangkat &amp; sesi ini, bukan jumlah pengunjung seluruh internet. Unduh cadangan agar bab tidak hilang saat halaman ditutup.</div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="cadangan">
+        <div class="card-h">
+          <h2 id="cadangan">Cadangan Data</h2>
+          <p>Simpan semua bab sebagai file, lalu pulihkan kapan saja.</p>
+        </div>
+        <div class="card-b">
+          <div class="row">
+            <button class="btn btn-secondary" id="btnDownload" type="button">⬇ Unduh Cadangan (.json)</button>
+          </div>
+          <div style="height:10px"></div>
+          <label class="file-label" for="restoreFile">Pulihkan dari Cadangan (.json)</label>
+          <input type="file" id="restoreFile" accept=".json,application/json" aria-label="Pulihkan dari cadangan JSON">
+          <p class="small" style="margin:10px 0 0">Memulihkan cadangan akan mengganti daftar bab yang ada sekarang.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- MAIN -->
+    <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+      <!-- READER -->
+      <section class="card" aria-labelledby="baca-bab">
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+          <div class="progress-meta"><span id="progressLabel">Progres baca: 0%</span><span id="progressChapter">Belum ada bab dipilih</span></div>
+        </div>
+
+        <div id="readerEmpty" class="reader-placeholder">
+          <strong>Mulai membaca</strong>
+          Pilih bab dari daftar, atau tambahkan bab baru terlebih dahulu.
+        </div>
+
+        <article id="readerView" class="reader hidden">
+          <div class="reader-kicker" id="readerKicker">Bab 1</div>
+          <h2 id="readerTitle">Judul Bab</h2>
+          <div class="reader-meta" id="readerMeta">0 kata • 0 kali dibaca</div>
+          <div class="reader-body" id="readerBody"></div>
+        </article>
+
+        <div class="toolbar">
+          <div class="font-ctrl" aria-label="Ukuran huruf">
+            <button type="button" id="fontMinus" aria-label="Perkecil huruf">A−</button>
+            <span class="font-size-val" id="fontSizeVal">18px</span>
+            <button type="button" id="fontPlus" aria-label="Perbesar huruf">A+</button>
+          </div>
+          <div class="nav-btns">
+            <button class="btn btn-secondary" id="btnPrev" type="button">← Bab Sebelumnya</button>
+            <button class="btn btn-primary" id="btnNext" type="button">Bab Berikutnya →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORM -->
+      <section class="card" aria-labelledby="tambah-bab">
+        <div class="card-h">
+          <h2 id="formTitle">Tambah Bab</h2>
+          <p id="formDesc">Isi judul dan isi bab, lalu simpan. Bab akan langsung muncul di daftar.</p>
+        </div>
+        <div class="card-b">
+          <form id="chapterForm">
+            <div class="field">
+              <label for="inputTitle">Judul Bab</label>
+              <input type="text" id="inputTitle" placeholder="Contoh: Bab 1 — Awal Cerita" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="inputBody">Isi Bab</label>
+              <textarea id="inputBody" placeholder="Tulis atau tempel isi bab di sini. Pisahkan paragraf dengan baris kosong." required></textarea>
+              <p class="small" style="margin:6px 0 0"><span id="wordCount">0</span> kata</p>
+            </div>
+            <div class="row">
+              <button class="btn btn-primary" type="submit" id="btnSave">+ Simpan Bab</button>
+              <button class="btn btn-ghost hidden" type="button" id="btnCancelEdit">Batal Edit</button>
+            </div>
+          </form>
+
+          <div class="divider"></div>
+
+          <div class="field" style="margin-bottom:0">
+            <label for="importTxt">Impor dari File Teks (.txt)</label>
+            <input type="file" id="importTxt" accept=".txt,text/plain" aria-label="Pilih file teks untuk dijadikan bab">
+            <p class="small" style="margin:8px 0 0">Nama file dipakai sebagai judul awal. Baris pertama yang pendek juga bisa jadi judul — kamu tetap bisa edit setelahnya.</p>
+          </div>
+
+          <div id="deleteBox" class="confirm-box" role="alert">
+            <p><strong>Hapus bab ini?</strong><br><span id="deleteText">Bab akan dihapus dari daftar.</span></p>
+            <div class="row">
+              <button class="btn btn-danger" type="button" id="btnConfirmDelete">Ya, Hapus Bab</button>
+              <button class="btn btn-secondary" type="button" id="btnCancelDelete">Batal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p class="small" style="text-align:center;margin-top:28px">Template kosong — belum ada judul novel, penulis, atau isi cerita yang dimasukkan.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var chapters = []; // {id, title, body, reads}
+  var currentId = null;
+  var editingId = null;
+  var pendingDeleteId = null;
+  var fontSize = 18;
+  var visits = 1;
+  var totalReads = 0;
+  var lastVisit = new Date();
+
+  var els = {
+    list: document.getElementById('chapterList'),
+    empty: document.getElementById('emptyState'),
+    badge: document.querySelector('.badge'),
+    readerEmpty: document.getElementById('readerEmpty'),
+    readerView: document.getElementById('readerView'),
+    readerKicker: document.getElementById('readerKicker'),
+    readerTitle: document.getElementById('readerTitle'),
+    readerMeta: document.getElementById('readerMeta'),
+    readerBody: document.getElementById('readerBody'),
+    progressBar: document.getElementById('progressBar'),
+    progressLabel: document.getElementById('progressLabel'),
+    progressChapter: document.getElementById('progressChapter'),
+    form: document.getElementById('chapterForm'),
+    formTitle: document.getElementById('formTitle'),
+    formDesc: document.getElementById('formDesc'),
+    inputTitle: document.getElementById('inputTitle'),
+    inputBody: document.getElementById('inputBody'),
+    wordCount: document.getElementById('wordCount'),
+    btnSave: document.getElementById('btnSave'),
+    btnCancelEdit: document.getElementById('btnCancelEdit'),
+    importTxt: document.getElementById('importTxt'),
+    restoreFile: document.getElementById('restoreFile'),
+    btnDownload: document.getElementById('btnDownload'),
+    btnPrev: document.getElementById('btnPrev'),
+    btnNext: document.getElementById('btnNext'),
+    fontMinus: document.getElementById('fontMinus'),
+    fontPlus: document.getElementById('fontPlus'),
+    fontSizeVal: document.getElementById('fontSizeVal'),
+    statVisits: document.getElementById('statVisits'),
+    statChapters: document.getElementById('statChapters'),
+    statReads: document.getElementById('statReads'),
+    statWords: document.getElementById('statWords'),
+    lastVisit: document.getElementById('lastVisit'),
+    toast: document.getElementById('toast'),
+    deleteBox: document.getElementById('deleteBox'),
+    deleteText: document.getElementById('deleteText'),
+    btnConfirmDelete: document.getElementById('btnConfirmDelete'),
+    btnCancelDelete: document.getElementById('btnCancelDelete')
+  };
+
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+  function countWords(t){ var m = (t||'').trim().match(/\S+/g); return m ? m.length : 0; }
+  function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+  function showToast(msg){
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ els.toast.classList.remove('show'); }, 2600);
+  }
+  function currentIndex(){ for(var i=0;i<chapters.length;i++) if(chapters[i].id===currentId) return i; return -1; }
+
+  function renderStats(){
+    var words = chapters.reduce(function(a,c){ return a+countWords(c.body); },0);
+    els.statVisits.textContent = visits;
+    els.statChapters.textContent = chapters.length;
+    els.statReads.textContent = totalReads;
+    els.statWords.textContent = words.toLocaleString('id-ID');
+    els.lastVisit.textContent = lastVisit.toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
+    els.badge.textContent = chapters.length + ' bab • Template kosong';
+  }
+
+  function renderList(){
+    els.list.innerHTML = '';
+    els.empty.style.display = chapters.length ? 'none' : 'block';
+    chapters.forEach(function(ch, idx){
+      var li = document.createElement('li');
+      li.className = 'chapter-item';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chapter-btn' + (ch.id===currentId ? ' active' : '');
+      btn.innerHTML = '<span class="num">Bab '+(idx+1)+'</span><span class="ttl">'+esc(ch.title)+'</span><span class="meta">'+countWords(ch.body).toLocaleString('id-ID')+' kata • '+ch.reads+'× dibaca</span>';
+      btn.addEventListener('click', function(){ openChapter(ch.id); });
+      var editBtn = document.createElement('button');
+      editBtn.type='button'; editBtn.className='icon-btn'; editBtn.title='Edit bab'; editBtn.setAttribute('aria-label','Edit '+ch.title); editBtn.textContent='✎';
+      editBtn.addEventListener('click', function(){ startEdit(ch.id); });
+      var delBtn = document.createElement('button');
+      delBtn.type='button'; delBtn.className='icon-btn'; delBtn.title='Hapus bab'; delBtn.setAttribute('aria-label','Hapus '+ch.title); delBtn.textContent='🗑';
+      delBtn.addEventListener('click', function(){ askDelete(ch.id); });
+      li.appendChild(btn); li.appendChild(editBtn); li.appendChild(delBtn);
+      els.list.appendChild(li);
+    });
+    renderStats();
+    updateNav();
+  }
+
+  function renderReader(){
+    var idx = currentIndex();
+    if(idx === -1){
+      els.readerEmpty.classList.remove('hidden');
+      els.readerView.classList.add('hidden');
+      els.progressChapter.textContent = 'Belum ada bab dipilih';
+      els.progressBar.style.width = '0%';
+      els.progressLabel.textContent = 'Progres baca: 0%';
+      return;
+    }
+    var ch = chapters[idx];
+    els.readerEmpty.classList.add('hidden');
+    els.readerView.classList.remove('hidden');
+    els.readerKicker.textContent = 'Bab ' + (idx+1) + ' dari ' + chapters.length;
+    els.readerTitle.textContent = ch.title;
+    els.readerMeta.textContent = countWords(ch.body).toLocaleString('id-ID') + ' kata • ' + ch.reads + ' kali dibaca di perangkat ini';
+    els.progressChapter.textContent = ch.title;
+    els.readerBody.style.fontSize = fontSize + 'px';
+    els.readerBody.innerHTML = '';
+    var paras = (ch.body||'').split(/\n\s*\n/).map(function(p){return p.trim();}).filter(Boolean);
+    if(!paras.length) paras = [ch.body];
+    paras.forEach(function(p){
+      var el = document.createElement('p');
+      el.textContent = p.replace(/\n/g,' ');
+      els.readerBody.appendChild(el);
+    });
+    updateProgress();
+  }
+
+  function updateNav(){
+    var idx = currentIndex();
+    els.btnPrev.disabled = idx <= 0;
+    els.btnNext.disabled = idx === -1 || idx >= chapters.length-1;
+    els.btnPrev.style.opacity = els.btnPrev.disabled ? .45 : 1;
+    els.btnNext.style.opacity = els.btnNext.disabled ? .45 : 1;
+  }
+
+  function openChapter(id){
+    var idx = -1;
+    for(var i=0;i<chapters.length;i++) if(chapters[i].id===id) idx=i;
+    if(idx===-1) return;
+    currentId = id;
+    chapters[idx].reads = (chapters[idx].reads||0) + 1;
+    totalReads++;
+    renderList();
+    renderReader();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function startEdit(id){
+    var ch = null;
+    chapters.forEach(function(c){ if(c.id===id) ch=c; });
+    if(!ch) return;
+    editingId = id;
+    els.inputTitle.value = ch.title;
+    els.inputBody.value = ch.body;
+    updateWordCount();
+    els.formTitle.textContent = 'Edit Bab';
+    els.formDesc.textContent = 'Ubah judul atau isi bab, lalu simpan perubahan.';
+    els.btnSave.textContent = 'Simpan Perubahan';
+    els.btnCancelEdit.classList.remove('hidden');
+    els.inputTitle.focus();
+    els.form.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function cancelEdit(){
+    editingId = null;
+    els.form.reset(); updateWordCount();
+    els.formTitle.textContent = 'Tambah Bab';
+    els.formDesc.textContent = 'Isi judul dan isi bab, lalu simpan. Bab akan langsung muncul di daftar.';
+    els.btnSave.textContent = '+ Simpan Bab';
+    els.btnCancelEdit.classList.add('hidden');
+  }
+  function askDelete(id){
+    pendingDeleteId = id;
+    var ch=null; chapters.forEach(function(c){ if(c.id===id) ch=c; });
+    els.deleteText.textContent = ch ? ('“'+ch.title+'” akan dihapus dari daftar.') : 'Bab akan dihapus.';
+    els.deleteBox.classList.add('show');
+    els.deleteBox.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function updateWordCount(){ els.wordCount.textContent = countWords(els.inputBody.value).toLocaleString('id-ID'); }
+  els.inputBody.addEventListener('input', updateWordCount);
+
+  els.form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var title = els.inputTitle.value.trim();
+    var body = els.inputBody.value.trim();
+    if(!title || !body){ showToast('Judul dan isi bab wajib diisi.'); return; }
+    if(editingId){
+      chapters.forEach(function(c){ if(c.id===editingId){ c.title=title; c.body=body; } });
+      showToast('Bab berhasil diperbarui.');
+      var wasEditing = editingId;
+      cancelEdit();
+      renderList(); renderReader();
+      if(currentId===wasEditing) renderReader();
+    } else {
+      var ch = {id: uid(), title: title, body: body, reads: 0};
+      chapters.push(ch);
+      cancelEdit();
+      renderList();
+      openChapter(ch.id);
+      showToast('Bab baru berhasil ditambahkan.');
+    }
+  });
+  els.btnCancelEdit.addEventListener('click', cancelEdit);
+
+  els.btnConfirmDelete.addEventListener('click', function(){
+    if(!pendingDeleteId) return;
+    chapters = chapters.filter(function(c){ return c.id!==pendingDeleteId; });
+    if(currentId===pendingDeleteId) currentId = chapters.length ? chapters[0].id : null;
+    if(editingId===pendingDeleteId) cancelEdit();
+    pendingDeleteId = null;
+    els.deleteBox.classList.remove('show');
+    renderList(); renderReader();
+    showToast('Bab berhasil dihapus.');
+  });
+  els.btnCancelDelete.addEventListener('click', function(){
+    pendingDeleteId=null; els.deleteBox.classList.remove('show');
+  });
+
+  els.importTxt.addEventListener('change', function(){
+    var file = els.importTxt.files && els.importTxt.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var text = String(reader.result||'').trim();
+      if(!text){ showToast('File teks kosong.'); return; }
+      var lines = text.split(/\r?\n/);
+      var title = file.name.replace(/\.txt$/i,'').replace(/[-_]+/g,' ').trim();
+      var body = text;
+      if(lines[0] && lines[0].trim().length>0 && lines[0].trim().length<=90){
+        // If first line looks like a title and second line is blank, use it
+        if(!lines[1] || !lines[1].trim()){
+          title = lines[0].trim();
+          body = lines.slice(1).join('\n').trim() || text;
+        }
+      }
+      var ch = {id: uid(), title: title || 'Bab Tanpa Judul', body: body, reads:0};
+      chapters.push(ch);
+      renderList(); openChapter(ch.id);
+      showToast('File berhasil diimpor sebagai bab.');
+      els.importTxt.value='';
+    };
+    reader.readAsText(file);
+  });
+
+  els.btnDownload.addEventListener('click', function(){
+    var data = { app:'ruang-baca-template', version:1, exportedAt:new Date().toISOString(), chapters: chapters.map(function(c){ return {id:c.id,title:c.title,body:c.body,reads:c.reads||0}; }) };
+    var blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href=url; a.download='cadangan-bab.json'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
+    showToast(chapters.length ? 'Cadangan berhasil diunduh.' : 'Cadangan kosong berhasil diunduh.');
+  });
+
+  els.restoreFile.addEventListener('change', function(){
+    var file = els.restoreFile.files && els.restoreFile.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var parsed = JSON.parse(String(reader.result||''));
+        var arr = Array.isArray(parsed) ? parsed : parsed.chapters;
+        if(!Array.isArray(arr)) throw new Error('format');
+        chapters = arr.filter(function(c){ return c && c.title && c.body; }).map(function(c){
+          return {id: c.id || uid(), title: String(c.title), body: String(c.body), reads: Number(c.reads||0)};
+        });
+        totalReads = chapters.reduce(function(a,c){ return a+(c.reads||0); },0);
+        currentId = chapters.length ? chapters[0].id : null;
+        cancelEdit();
+        renderList(); renderReader();
+        showToast('Cadangan berhasil dipulihkan: '+chapters.length+' bab.');
+      }catch(err){
+        showToast('File cadangan tidak valid.');
+      }
+      els.restoreFile.value='';
+    };
+    reader.readAsText(file);
+  });
+
+  els.btnPrev.addEventListener('click', function(){
+    var idx=currentIndex(); if(idx>0) openChapter(chapters[idx-1].id);
+  });
+  els.btnNext.addEventListener('click', function(){
+    var idx=currentIndex(); if(idx>-1 && idx<chapters.length-1) openChapter(chapters[idx+1].id);
+  });
+
+  function setFont(size){
+    fontSize = Math.min(26, Math.max(14, size));
+    els.fontSizeVal.textContent = fontSize+'px';
+    els.readerBody.style.fontSize = fontSize+'px';
+  }
+  els.fontMinus.addEventListener('click', function(){ setFont(fontSize-1); });
+  els.fontPlus.addEventListener('click', function(){ setFont(fontSize+1); });
+
+  function updateProgress(){
+    var doc = document.documentElement;
+    var total = doc.scrollHeight - window.innerHeight;
+    var pct = total>0 ? Math.round((window.scrollY/total)*100) : 0;
+    if(currentIndex()===-1) pct=0;
+    pct = Math.max(0, Math.min(100,pct));
+    els.progressBar.style.width = pct+'%';
+    els.progressLabel.textContent = 'Progres baca: '+pct+'%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  window.addEventListener('resize', updateProgress);
+
+  // Init
+  renderList();
+  renderReader();
+  setFont(18);
+  renderStats();
+})();
+</script>
+</body>
+</html>
